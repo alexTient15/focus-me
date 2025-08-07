@@ -1,24 +1,35 @@
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
+import { useEffect,useState } from 'react';
 
 function App() {
+  const [heure, setHeure] = useState(new Date());
+
+  useEffect(() => {  
+    const timer = setInterval(() => {
+      setHeure(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    
+    <table style={{border: '1px solid black', width: '200px', textAlign: 'center'}}>
+      <thead style={{border: '1px solid black'}}> 
+        <tr >
+          <th style={{border: '1px solid black'}}>Heure</th>
+          <th style={{border: '1px solid black'}}>Minutes</th>
+          <th style={{border: '1px solid black'}}>Secondes</th>
+        </tr>
+      </thead>
+      <tbody >
+        <tr>
+          <td >{heure.getHours()}</td>
+          <td >{heure.getMinutes()}</td>
+          <td >{heure.getSeconds()}</td>
+        </tr>
+      </tbody>
+    </table>
   );
 }
 
